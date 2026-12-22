@@ -108,7 +108,7 @@
 
 /* Stage 85: docked panel and compact topbar */
 body { --ai-panel-width: 360px; }
-body.ai-panel-collapsed { --ai-panel-width: 64px; }
+body.ai-panel-collapsed { --ai-panel-width: 52px; }
 
 .topbar:has(> #ai-launch) { flex-wrap: nowrap; container-type: inline-size; }
 .topbar .top-left { min-width: 0; flex: 0 1 auto; }
@@ -204,7 +204,7 @@ body.ai-panel-collapsed #ai-dialog .ai-composer { display: none; }
 
 /* Stage 85: mobile chat */
 
-@media (max-width: 620px) {
+@media (max-width: 1200px) {
 
     body.ai-panel-collapsed #ai-dialog[open] {
         display: none;
@@ -243,12 +243,9 @@ body.ai-panel-collapsed #ai-dialog .ai-composer { display: none; }
         place-items: center;
     }
 
-    body:not(.ai-panel-collapsed) #ai-dialog {
-        width: 100vw;
-    }
 }
 
-@media (max-width: 620px) {
+@media (max-width: 1200px) {
     .topbar .ai-launch {
         transition: border-color 180ms ease;
     }
@@ -285,4 +282,44 @@ html[data-theme="light"] .download-cv,
 html[data-theme="light"] .sidebar .theme-switch button[aria-pressed="true"] {
     background: var(--primary);
     color: #fff;
+}
+
+/* Stage 90.03: prevent collapsed sidebar overlap */
+
+body.ai-panel-collapsed:has(#ai-dialog[open]) .shell {
+    margin-right: var(--ai-panel-width);
+    width: auto;
+    min-width: 0;
+    container-name: ai-portfolio;
+    container-type: inline-size;
+}
+
+@media (max-width: 1200px) {
+    body.ai-panel-collapsed #ai-dialog[open] {
+        display: none;
+    }
+
+    body.ai-panel-collapsed:has(#ai-dialog[open]) .shell {
+        margin-right: 0;
+    }
+}
+
+/* Stage 90.06: unified mobile toolbar buttons */
+
+@media (max-width: 620px) {
+    .topbar .download-cv,
+    .topbar .cabinet-link,
+    .topbar #ai-launch {
+        box-sizing: border-box;
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        min-height: 38px;
+        flex: 0 0 38px;
+        padding: 0;
+        border-radius: 9px;
+        align-self: center;
+        align-items: center;
+        justify-content: center;
+    }
 }

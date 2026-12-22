@@ -220,7 +220,7 @@
 
     launch.addEventListener('submit', event => {
         event.preventDefault();
-        if (window.matchMedia('(max-width: 620px)').matches) {
+        if (window.matchMedia('(max-width: 1200px)').matches) {
             openDialog();
             return;
         }
